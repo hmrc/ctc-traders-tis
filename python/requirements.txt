@@ -6,7 +6,7 @@
 #
 cachebox==6.2.11
     # via deepdiff
-certifi==2026.5.20
+certifi==2026.10.18
     # via requests
 charset-normalizer==3.5.3
     # via requests
@@ -16,11 +16,11 @@ idna==3.20
     # via requests
 orderly-set==5.5.0
     # via deepdiff
-pypdf==6.12.2
+pypdf==6.21.2
     # via -r requirements.in
 requests==2.34.2
     # via -r requirements.in
 typing-extensions==4.16.0
     # via -r requirements.in
-urllib3==2.7.0
+urllib3==2.8.0
     # via requests
