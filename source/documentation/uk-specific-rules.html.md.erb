@@ -75,38 +75,34 @@ Error Code: 12
 
 ## XI001
 
-Transit movements involving goods which are being **exported** from GB or XI must be
-associated with an Export Declaration MRN made to **CDS - Customs Declaration Service.**
+Transit movements involving goods which are being exported from the EU or XI must be associated with an Export Declaration MRN.
 
-This **Export Declaration MRN** should be referenced in the Transit Declaration at the most
-appropriate declaration level: Consignment, House Consignment, or Consignment Item, in
-either the **'Previous Document'** or **'Supporting Document'** data groups.
+Where to declare this Export MRN in the IE015 Transit Declaration is first determined by which country the Export Declaration has been declared to (Indirect/Direct Exports), and then by which goods the Export MRN is related to.
 
-If using the Previous Document data group, the **Type** data element derived from **CL214**
-(Previous Document Type) should be **NMRN** - Declaration/Notification MRN, or an
-established alternative which does not confuse the nature of the previous document in
-countries of destination.
+### Indirect exports
 
-If using the Supporting Document data group, the **Type** data element derived from **CL213**
-(Supporting Document Type) should be **NZZZ** - Document equivalent to ‘ZZZ’ defined in
-Commission Delegated Regulation (EU) 2016/341 (Appendix D2: Additional codes for the
-computerised transit system).
+If the Export Declaration has been declared to a European country (not Northern Ireland) and associated goods are being declared on a Transit Declaration, this is an 'Export Followed by Transit' scenario, where the Transit Office of Departure becomes responsible for confirming the goods have Indirectly Exported from the EU (Indirect Export: the export declaration is submitted to one EU country, but the goods intend to exit from a different EU country).
 
-Use of these codes is part of a workaround to bypass the actual export declaration MRN
-reference **N830** (Goods declaration for exportation) which, due to overlap with specific AES
-(Automated Export System) functionality, cannot currently be used for goods exported from
-the UK moving via transit without restricting the Office of Destination able to be declared to
-only those which double as an EU **Office of Exit** (a customs office at the border of the EU
-which handles EU Export Declarations).
+In this scenario, the goods relating to this export MRN must be declared in a single House Consignment, and the Indirect Export MRN must be provided in the Consignment.HouseConsignment.PreviousDocument.ReferenceNumber data element of this House Consignment. Only one Indirect Export MRN may be supplied per House Consignment.
 
-If your intended Office of Destination for the transit procedure, is, an office of exit - Previous
-Document reference N830 may be used without issue at the House Consignment level of
-the declaration.
+The Indirect Export MRN should only ever be supplied at House Consignment hierarchical level, and the associated export declaration should cover the same goods declared in this house consignment.
 
-When AES functionality is established in XI - N830 may be used for transit movements
-containing EU export goods departing from an XI (Northern Ireland) Office of Departure and
-will be necessary to ensure proper interaction between NCTS and AES on outbound EU
-export goods.
+**Note:**
+
+The Office of Destination for the Transit Movement is restricted as per rule G0034. In short, it must be an office of destination in a CTC (non EU) country, or in an EU country but which also acts as an 'Office of Exit' to facilitate the goods exiting the EU.
+
+If the goods are not ultimately exiting the EU, then they are not being exported and no Export Declaration should be provided.
+
+### Direct exports
+ 
+For Export Declarations submitted to CDS in Northern Ireland (XI), where goods are exiting the EU from Northern Ireland under Transit (Direct Exports), the Export MRN must be declared in the IE015 Transit Declaration at the most appropriate declaration level: Consignment, or Consignment Item, in either the 'Previous Document' or 'Supporting Document' data groups.
+
+If using the Previous Document data group, the Type data element derived from CL214 (Previous Document Type) should be NMRN - Declaration/Notification MRN, or an established alternative which does not confuse the nature of the previous document in countries of destination.
+
+If using the Supporting Document data group, the Type data element derived from CL213 (Supporting Document Type) should be NZZZ - document equivalent to 'ZZZ' defined in Commission Delegated Regulation (EU) 2016/341 (Appendix D2: Additional codes for the computerised transit system).
+
+Use of these codes is part of a workaround to bypass the actual export declaration MRN reference N830 (Goods declaration for exportation) which, due to overlap with specific AES (Automated Export System) functionality, cannot currently be used for goods exported from Northern Ireland.
+ 
 
 ## XI002
 
