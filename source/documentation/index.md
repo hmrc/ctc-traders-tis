@@ -4,9 +4,6 @@ weight: 1
 description: Software developers, designers, product owners or business analysts. Learn about the processes involved in the exchange of messages between traders and phase 6 of the NCTS at departure and arrival of transit movements, and about the definitions, formats and validations of those messages.
 ---
 
-# NCTS Technical Interface Specification
-
-
 For version updates refer to: [ctc-traders-tis](https://github.com/hmrc/ctc-traders-tis/wiki/NCTS%E2%80%90Technical%E2%80%90Interface%E2%80%90Specification%E2%80%90(TIS)%E2%80%90changelog) GitHub wiki.
 
 
